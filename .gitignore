@@ -1,0 +1,9 @@
+node_modules/
+dist/
+
+# A real OpenCode config, its backups and keys never belong in this repo
+opencode.json
+*.bak
+*.bak-*
+.env
+.DS_Store

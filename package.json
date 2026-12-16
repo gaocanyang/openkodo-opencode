@@ -1,0 +1,42 @@
+{
+  "name": "openkodo-opencode",
+  "version": "0.1.0",
+  "private": true,
+  "description": "OpenKodo models for OpenCode as a plain provider config, with a comment-preserving installer and a model list built from OpenKodo's public catalog.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gaocanyang/openkodo-opencode.git"
+  },
+  "bugs": "https://github.com/gaocanyang/openkodo-opencode/issues",
+  "homepage": "https://github.com/gaocanyang/openkodo-opencode#readme",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "openkodo-opencode": "scripts/install.mjs"
+  },
+  "files": [
+    "openkodo.jsonc",
+    "scripts/",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "generate": "node scripts/gen-models.mjs",
+    "check": "node scripts/gen-models.mjs --check",
+    "validate": "node scripts/validate.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "keywords": [
+    "openkodo",
+    "opencode",
+    "provider"
+  ],
+  "devDependencies": {
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1"
+  }
+}
