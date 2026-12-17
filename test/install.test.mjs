@@ -98,6 +98,18 @@ test("never rewrites a file it cannot parse", () =>
     assert.deepEqual(files(dir), ["opencode.json"]);
   }));
 
+test("accepts the -- separator that older npm versions pass through", () =>
+  withDir((dir) => {
+    const config = path.join(dir, "opencode.json");
+    const dry = run(config, "--", "--dry-run");
+    assert.equal(dry.status, 0, dry.stderr);
+    assert.match(dry.stdout, /Dry run/);
+    assert.deepEqual(files(dir), []);
+    const real = run(config, "--");
+    assert.equal(real.status, 0, real.stderr);
+    assert.deepEqual(files(dir), ["opencode.json"]);
+  }));
+
 test("prints help and the version", () => {
   const help = spawnSync(process.execPath, [CLI, "--help"], { encoding: "utf8" });
   assert.equal(help.status, 0);

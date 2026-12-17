@@ -11,10 +11,19 @@ The provider lives in one file, [`openkodo.jsonc`](openkodo.jsonc). Paste it int
 **With the installer** (needs Node.js 20+ and git):
 
 ```sh
-npx github:gaocanyang/openkodo-opencode
+npx --allow-git=all github:gaocanyang/openkodo-opencode
 ```
 
-The installer adds `providers.openkodo` to your global OpenCode config. Every other setting, comment and line break in the file stays where it was, and a backup is written next to the file first. Run the command again any time to refresh the model list. Add `--uninstall` to remove the block and `--dry-run` to preview the change.
+npm 12 and later refuse to fetch a package from a git repository until you allow it for that one command. That is what `--allow-git=all` does. Older npm versions accept the flag as well.
+
+The installer adds `providers.openkodo` to your global OpenCode config. Every other setting, comment and line break in the file stays where it was, and a backup is written next to the file first. Run the command again any time to refresh the model list. Add `-- --uninstall` to remove the block and `-- --dry-run` to preview the change.
+
+**Without npx:**
+
+```sh
+git clone https://github.com/gaocanyang/openkodo-opencode
+node openkodo-opencode/scripts/install.mjs
+```
 
 **By hand:** copy the `openkodo` object from [`openkodo.jsonc`](openkodo.jsonc) into the `providers` object of your global config.
 
@@ -75,7 +84,7 @@ Prices are OpenKodo's peak list prices in USD per million tokens, read from the 
 ## Update the model list
 
 ```sh
-npx github:gaocanyang/openkodo-opencode
+npx --allow-git=all github:gaocanyang/openkodo-opencode
 ```
 
 The installer replaces the block in your config with the current one. To rebuild `openkodo.jsonc` yourself from OpenKodo's public catalog, clone this repo and run `npm run generate`.
@@ -88,7 +97,11 @@ The installer replaces the block in your config with the current one. To rebuild
 
 **`429 five_hour_credit_limit`.** You used up the 5-hour cap of your plan. It refills on its own.
 
+**`npm error code EALLOWGIT`.** npm 12 or later stopped the download. Add `--allow-git=all` to the command.
+
 **The installer reports invalid JSON or JSONC.** It never writes to a file it cannot parse. Fix the config, or paste the block by hand.
+
+**npx exits with code 128 and prints nothing.** GitHub was unreachable over HTTPS, and the SSH attempt that npm tries next failed too. Run the command again, or use the `git clone` route above.
 
 **Something else.** The log is at `~/.local/share/opencode/log/opencode.log`. Look for lines with `role=server`.
 

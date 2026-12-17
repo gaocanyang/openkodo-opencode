@@ -33,6 +33,7 @@ function parseArgs(argv) {
   const out = { config: null, dryRun: false, uninstall: false };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
+    if (a === "--") continue; // npm versions before 12 pass this separator through
     if (a === "--config" || a === "-c") {
       out.config = argv[++i];
       if (!out.config) {
