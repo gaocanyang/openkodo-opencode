@@ -102,7 +102,7 @@ The installer replaces the block in your config with the current one. To rebuild
 
 **The installer reports invalid JSON or JSONC.** It never writes to a file it cannot parse. Fix the config, or paste the block by hand.
 
-**npx exits with code 128 and prints nothing.** GitHub was unreachable over HTTPS, and the SSH attempt that npm tries next failed too. Run the command again, or use the `git clone` route above.
+**npx exits with code 128 and prints nothing.** npm lost the connection to GitHub over HTTPS, and the SSH attempt it tries next failed too. `git ls-remote https://github.com/gaocanyang/openkodo-opencode.git` prints the real error. Run the command again once GitHub answers.
 
 **Something else.** The log is at `~/.local/share/opencode/log/opencode.log`. Look for lines with `role=server`.
 
