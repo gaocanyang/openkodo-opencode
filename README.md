@@ -60,6 +60,7 @@ Type `/models` and pick anything under `openkodo/`. To make one the default, add
 | --- | --- | --- | --- | --- | --- |
 | `claude-fable-5-2` | 1,000,000 | 128,000 | 8 | 40 | low, medium, high |
 | `claude-sonnet-5-5` | 1,000,000 | 64,000 | 2 | 10 | low, medium, high |
+| `muse-ember-1.1` | 1,048,576 | 524,288 | 0.07 | 0.35 | minimal, low, medium, high, xhigh, max |
 | `claude-opus-5-5` | 1,000,000 | 64,000 | 4 | 20 | low, medium, high |
 | `deepseek-v4.1-flash-1017` | 1,000,000 | 65,536 | 0.3 | 1.2 | none, low, high, max |
 | `deepseek-v4.1-flash-1214` | 1,000,000 | 65,536 | 0.3 | 1.2 | none, low, high, max |
